@@ -3,10 +3,14 @@ import os
 TEXT = "Mom's stories repeat because she's running out of new ones with you in them — sit down."
 
 
+def output_dir():
+    path = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
 def output_path():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    return os.path.join(out_dir, "entry.txt")
+    return os.path.join(output_dir(), "entry.txt")
 
 
 def main():
